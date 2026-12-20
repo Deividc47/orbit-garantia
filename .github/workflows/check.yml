@@ -1,7 +1,15 @@
 name: Orbit Garantía
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   evidence:
     name: Orbit Garantía / Fuentes
@@ -14,10 +22,32 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: npm ci
-      - run: npm test
-      - run: npm run model
-      - run: npm run test:offline
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:ui
-      - run: npm run check
+          package-manager-cache: false
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Probar aislamiento, integridad y reglas de evaluación
+        run: npm test
+      - name: Descargar E5 y comprobar sus huellas
+        run: npm run model
+      - name: Evaluar 80 respuestas y bloquear citas incorrectas
+        run: npm run check
+      - name: Resumir resultados por método
+        if: always() && hashFiles('runs/resultado.json') != ''
+        run: |
+          node <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          const { stats, critical } = require('./runs/resultado.json')
+          console.log('## Evaluación de fuentes\n')
+          console.log('| Método | Citas correctas | Revisiones justificadas |')
+          console.log('| --- | ---: | ---: |')
+          for (const [method, row] of Object.entries(stats)) {
+            console.log(`| ${method} | ${row.faithful}/30 | ${row.blocked}/10 |`)
+          }
+          console.log('\nErrores críticos detectados', critical.length)
+          for (const id of critical) console.log('-', id)
+          JS
+      - name: Verificar inferencia sin red
+        run: npm run test:offline
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Probar la interfaz en escritorio y móvil
+        run: npm run test:ui

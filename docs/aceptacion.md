@@ -41,4 +41,4 @@ En `08950a9` se instaló un clon local limpio con `npm ci`, se descargaron los c
 
 Al reiniciar el servidor, una pestaña antigua debe recargarse. El servidor compara el encabezado `X-Orbit-Instance` con el identificador del arranque insertado en el HTML. Si no coincide, devuelve 409 sin evidencia. Es una protección contra confusión de perfiles en el equipo local. Para una instalación compartida harían falta cuentas y autorización por usuario.
 
-El flujo de GitHub Actions queda preparado en el repositorio local. Esta verificación se hizo en macOS con Node 22.23.4. No se ha publicado ni ejecutado el flujo en GitHub.
+El [flujo de GitHub Actions](../.github/workflows/check.yml) repite los controles en Ubuntu. Las latencias de este informe corresponden al equipo local con macOS y Node 22.23.4.
