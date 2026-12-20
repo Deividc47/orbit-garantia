@@ -1,0 +1,92 @@
+[
+  {
+    "company": "norte",
+    "model": "AC-12",
+    "id": "N12V1",
+    "version": "v1",
+    "from": "2025-01-01",
+    "to": "2025-12-31",
+    "hash": "9b501901566bb5af13c4385e6e4c98475425611177d2b2d96d706fbeea7fdb03"
+  },
+  {
+    "company": "norte",
+    "model": "AC-12",
+    "id": "N12V2",
+    "version": "v2",
+    "from": "2026-01-01",
+    "to": "2026-12-31",
+    "hash": "4fce01e1bffee5d1922889a996501f08e338c710f04cb15f9d2576f1b489f73d"
+  },
+  {
+    "company": "norte",
+    "model": "AC-18",
+    "id": "N18V1",
+    "version": "v1",
+    "from": "2025-01-01",
+    "to": "2025-12-31",
+    "hash": "329717a9f9b6337310f335e0a296f77a2be06eecaffef7ef6ba37170436d6129"
+  },
+  {
+    "company": "norte",
+    "model": "AC-18",
+    "id": "N18V2",
+    "version": "v2",
+    "from": "2026-01-01",
+    "to": "2026-12-31",
+    "hash": "d72b177a3c65a3a6b90c4cfea3d45d9965f8f86fea0b937a1870ef30891b5018"
+  },
+  {
+    "company": "norte",
+    "model": "AC-24",
+    "id": "N24V1",
+    "version": "v1",
+    "from": "2025-01-01",
+    "to": "2025-12-31",
+    "hash": "e93e34e40fc5a66630153fcb664069d2c7a72e0a7a70e169114f8c9f5b4018b1"
+  },
+  {
+    "company": "norte",
+    "model": "AC-24",
+    "id": "N24V2",
+    "version": "v2",
+    "from": "2026-01-01",
+    "to": "2026-12-31",
+    "hash": "9efb21fdbc9960020d9af376c8f56fba0db87cfe93ee51907e322700a85d94c3"
+  },
+  {
+    "company": "sur",
+    "model": "AC-12",
+    "id": "S12V1",
+    "version": "v1",
+    "from": "2025-01-01",
+    "to": "2025-12-31",
+    "hash": "ff276534ef12f7e4dcad9b8ca59a54fb4f481e0c591cbf1ed918d051d6c613ee"
+  },
+  {
+    "company": "sur",
+    "model": "AC-12",
+    "id": "S12V2",
+    "version": "v2",
+    "from": "2026-01-01",
+    "to": "2026-12-31",
+    "hash": "3c1223d23bffecfe784e0e7dcc3c27f75fd89441b1168bd6c8b0f674ac42f892"
+  },
+  {
+    "company": "sur",
+    "model": "AC-18",
+    "id": "S18V1",
+    "version": "v1",
+    "from": "2025-01-01",
+    "to": "2026-02-28",
+    "hash": "8825c6e4928250d9be358065e8cbed5376bc9d41a5d61cc0b94805122cbc9377"
+  },
+  {
+    "company": "sur",
+    "model": "AC-18",
+    "id": "S18V2",
+    "version": "v2",
+    "from": "2026-01-01",
+    "to": "2026-12-31",
+    "hash": "ec4e2d03fe760723d83030ffc9a41ea7b8e153b0379885e31dc718c4e6723b4c"
+  }
+]

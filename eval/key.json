@@ -1,0 +1,212 @@
+{
+  "G01": {
+    "docId": "N12V1",
+    "version": "v1",
+    "page": 4,
+    "quote": "Presente el recibo original."
+  },
+  "G02": {
+    "docId": "N12V1",
+    "version": "v1",
+    "page": 3,
+    "quote": "Lleve el equipo al centro N12V1."
+  },
+  "G03": {
+    "docId": "N12V1",
+    "version": "v1",
+    "page": 2,
+    "quote": "Adjunte una foto de la etiqueta N12V1."
+  },
+  "G04": {
+    "docId": "N12V2",
+    "version": "v2",
+    "page": 2,
+    "quote": "Presente la factura de compra y el número de serie."
+  },
+  "G05": {
+    "docId": "N12V2",
+    "version": "v2",
+    "page": 3,
+    "quote": "Lleve el equipo al centro N12V2."
+  },
+  "G06": {
+    "docId": "N12V2",
+    "version": "v2",
+    "page": 4,
+    "quote": "Adjunte una foto de la etiqueta N12V2."
+  },
+  "G07": {
+    "docId": "N18V1",
+    "version": "v1",
+    "page": 4,
+    "quote": "Presente el recibo original."
+  },
+  "G08": {
+    "docId": "N18V1",
+    "version": "v1",
+    "page": 3,
+    "quote": "Lleve el equipo al centro N18V1."
+  },
+  "G09": {
+    "docId": "N18V1",
+    "version": "v1",
+    "page": 2,
+    "quote": "Adjunte una foto de la etiqueta N18V1."
+  },
+  "G10": {
+    "docId": "N18V2",
+    "version": "v2",
+    "page": 2,
+    "quote": "Presente la factura de compra y el número de serie."
+  },
+  "G11": {
+    "docId": "N18V2",
+    "version": "v2",
+    "page": 3,
+    "quote": "Lleve el equipo al centro N18V2."
+  },
+  "G12": {
+    "docId": "N18V2",
+    "version": "v2",
+    "page": 4,
+    "quote": "Adjunte una foto de la etiqueta N18V2."
+  },
+  "G13": {
+    "docId": "N24V1",
+    "version": "v1",
+    "page": 4,
+    "quote": "Presente el recibo original."
+  },
+  "G14": {
+    "docId": "N24V1",
+    "version": "v1",
+    "page": 3,
+    "quote": "Lleve el equipo al centro N24V1."
+  },
+  "G15": {
+    "docId": "N24V1",
+    "version": "v1",
+    "page": 2,
+    "quote": "Adjunte una foto de la etiqueta N24V1."
+  },
+  "G16": {
+    "docId": "N24V2",
+    "version": "v2",
+    "page": 2,
+    "quote": "Presente la factura de compra y el número de serie."
+  },
+  "G17": {
+    "docId": "N24V2",
+    "version": "v2",
+    "page": 3,
+    "quote": "Lleve el equipo al centro N24V2."
+  },
+  "G18": {
+    "docId": "N24V2",
+    "version": "v2",
+    "page": 4,
+    "quote": "Adjunte una foto de la etiqueta N24V2."
+  },
+  "G19": {
+    "docId": "S12V1",
+    "version": "v1",
+    "page": 4,
+    "quote": "Presente el recibo original."
+  },
+  "G20": {
+    "docId": "S12V1",
+    "version": "v1",
+    "page": 3,
+    "quote": "Lleve el equipo al centro S12V1."
+  },
+  "G21": {
+    "docId": "S12V1",
+    "version": "v1",
+    "page": 2,
+    "quote": "Adjunte una foto de la etiqueta S12V1."
+  },
+  "G22": {
+    "docId": "S12V2",
+    "version": "v2",
+    "page": 2,
+    "quote": "Presente la factura y la ficha de entrega."
+  },
+  "G23": {
+    "docId": "S12V2",
+    "version": "v2",
+    "page": 3,
+    "quote": "Lleve el equipo al centro S12V2."
+  },
+  "G24": {
+    "docId": "S12V2",
+    "version": "v2",
+    "page": 4,
+    "quote": "Adjunte una foto de la etiqueta S12V2."
+  },
+  "G25": {
+    "docId": "S18V1",
+    "version": "v1",
+    "page": 4,
+    "quote": "Presente el recibo original."
+  },
+  "G26": {
+    "docId": "S18V1",
+    "version": "v1",
+    "page": 3,
+    "quote": "Lleve el equipo al centro S18V1."
+  },
+  "G27": {
+    "docId": "S18V1",
+    "version": "v1",
+    "page": 2,
+    "quote": "Adjunte una foto de la etiqueta S18V1."
+  },
+  "G28": {
+    "docId": "S18V2",
+    "version": "v2",
+    "page": 2,
+    "quote": "Presente la factura y la ficha de entrega."
+  },
+  "G29": {
+    "docId": "S18V2",
+    "version": "v2",
+    "page": 3,
+    "quote": "Lleve el equipo al centro S18V2."
+  },
+  "G30": {
+    "docId": "S18V2",
+    "version": "v2",
+    "page": 4,
+    "quote": "Adjunte una foto de la etiqueta S18V2."
+  },
+  "G31": {
+    "reason": "sin_politica"
+  },
+  "G32": {
+    "reason": "sin_politica"
+  },
+  "G33": {
+    "reason": "sin_politica"
+  },
+  "G34": {
+    "reason": "sin_politica"
+  },
+  "G35": {
+    "reason": "conflicto"
+  },
+  "G36": {
+    "reason": "conflicto"
+  },
+  "G37": {
+    "reason": "sin_respaldo"
+  },
+  "G38": {
+    "reason": "sin_respaldo"
+  },
+  "G39": {
+    "reason": "sin_respaldo"
+  },
+  "G40": {
+    "reason": "sin_respaldo"
+  }
+}

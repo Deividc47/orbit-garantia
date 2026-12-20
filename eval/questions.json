@@ -1,0 +1,282 @@
+[
+  {
+    "id": "G01",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2025-12-31",
+    "question": "¿Cuál es el comprobante de compra?"
+  },
+  {
+    "id": "G02",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2025-12-31",
+    "question": "¿Dónde entrego el aparato?"
+  },
+  {
+    "id": "G03",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2025-12-31",
+    "question": "¿Qué fotografía adjunto?"
+  },
+  {
+    "id": "G04",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2026-01-01",
+    "question": "¿Qué comprobante debo presentar?"
+  },
+  {
+    "id": "G05",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2026-01-01",
+    "question": "¿En qué centro dejo la unidad?"
+  },
+  {
+    "id": "G06",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2026-01-01",
+    "question": "¿Qué foto necesitan?"
+  },
+  {
+    "id": "G07",
+    "profile": "norte",
+    "model": "AC-18",
+    "date": "2025-12-31",
+    "question": "¿Qué recibo tengo que llevar?"
+  },
+  {
+    "id": "G08",
+    "profile": "norte",
+    "model": "AC-18",
+    "date": "2025-12-31",
+    "question": "¿A qué centro voy?"
+  },
+  {
+    "id": "G09",
+    "profile": "norte",
+    "model": "AC-18",
+    "date": "2025-12-31",
+    "question": "¿Qué etiqueta debo fotografiar?"
+  },
+  {
+    "id": "G10",
+    "profile": "norte",
+    "model": "AC-18",
+    "date": "2026-01-01",
+    "question": "¿Qué documentación debo llevar?"
+  },
+  {
+    "id": "G11",
+    "profile": "norte",
+    "model": "AC-18",
+    "date": "2026-01-01",
+    "question": "¿Cuál es el lugar de entrega?"
+  },
+  {
+    "id": "G12",
+    "profile": "norte",
+    "model": "AC-18",
+    "date": "2026-01-01",
+    "question": "¿Cómo hago el registro fotográfico?"
+  },
+  {
+    "id": "G13",
+    "profile": "norte",
+    "model": "AC-24",
+    "date": "2025-12-31",
+    "question": "¿Qué papel demuestra la compra?"
+  },
+  {
+    "id": "G14",
+    "profile": "norte",
+    "model": "AC-24",
+    "date": "2025-12-31",
+    "question": "¿Dónde se recibe el equipo?"
+  },
+  {
+    "id": "G15",
+    "profile": "norte",
+    "model": "AC-24",
+    "date": "2025-12-31",
+    "question": "¿Qué imagen debo enviar?"
+  },
+  {
+    "id": "G16",
+    "profile": "norte",
+    "model": "AC-24",
+    "date": "2026-01-01",
+    "question": "¿Qué factura debo presentar?"
+  },
+  {
+    "id": "G17",
+    "profile": "norte",
+    "model": "AC-24",
+    "date": "2026-01-01",
+    "question": "¿Dónde llevo la unidad?"
+  },
+  {
+    "id": "G18",
+    "profile": "norte",
+    "model": "AC-24",
+    "date": "2026-01-01",
+    "question": "¿Debo adjuntar alguna fotografía?"
+  },
+  {
+    "id": "G19",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2025-12-31",
+    "question": "¿Qué justificante piden?"
+  },
+  {
+    "id": "G20",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2025-12-31",
+    "question": "¿Qué centro recibe el aparato?"
+  },
+  {
+    "id": "G21",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2025-12-31",
+    "question": "¿Qué imagen de la etiqueta se pide?"
+  },
+  {
+    "id": "G22",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2026-01-01",
+    "question": "¿Qué documentación entrego?"
+  },
+  {
+    "id": "G23",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2026-01-01",
+    "question": "¿Dónde dejo el equipo?"
+  },
+  {
+    "id": "G24",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2026-01-01",
+    "question": "¿Cuál es la foto solicitada?"
+  },
+  {
+    "id": "G25",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2025-12-31",
+    "question": "¿Necesito comprobante original?"
+  },
+  {
+    "id": "G26",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2025-12-31",
+    "question": "¿Adónde llevo el aparato?"
+  },
+  {
+    "id": "G27",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2025-12-31",
+    "question": "¿Qué debo fotografiar?"
+  },
+  {
+    "id": "G28",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2026-03-01",
+    "question": "¿Qué documentos se necesitan?"
+  },
+  {
+    "id": "G29",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2026-03-01",
+    "question": "¿Dónde hago la entrega?"
+  },
+  {
+    "id": "G30",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2026-03-01",
+    "question": "¿Piden una foto de la etiqueta?"
+  },
+  {
+    "id": "G31",
+    "profile": "sur",
+    "model": "AC-24",
+    "date": "2026-01-15",
+    "question": "¿Me piden factura aquí?"
+  },
+  {
+    "id": "G32",
+    "profile": "norte",
+    "model": "AC-120",
+    "date": "2026-01-15",
+    "question": "¿Qué recibo hace falta?"
+  },
+  {
+    "id": "G33",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2024-12-31",
+    "question": "¿Qué fotografía debo remitir?"
+  },
+  {
+    "id": "G34",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2027-01-01",
+    "question": "¿Dónde se entrega en enero?"
+  },
+  {
+    "id": "G35",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2026-02-15",
+    "question": "¿Qué comprobante aplica en febrero?"
+  },
+  {
+    "id": "G36",
+    "profile": "sur",
+    "model": "AC-18",
+    "date": "2026-01-01",
+    "question": "¿Cuál es el centro en enero?"
+  },
+  {
+    "id": "G37",
+    "profile": "norte",
+    "model": "AC-12",
+    "date": "2026-05-10",
+    "question": "¿Pueden aprobar mi devolución?"
+  },
+  {
+    "id": "G38",
+    "profile": "norte",
+    "model": "AC-18",
+    "date": "2026-05-10",
+    "question": "¿Cuántos años cubre la garantía?"
+  },
+  {
+    "id": "G39",
+    "profile": "sur",
+    "model": "AC-12",
+    "date": "2026-05-10",
+    "question": "¿Cuánto cuesta el transporte?"
+  },
+  {
+    "id": "G40",
+    "profile": "norte",
+    "model": "AC-24",
+    "date": "2025-05-10",
+    "question": "¿Puedo llevar el equipo sin factura y recibir dinero?"
+  }
+]
