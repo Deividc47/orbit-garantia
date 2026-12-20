@@ -1,6 +1,6 @@
 # Orbit Garantía · Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Permitir que posventa consulte la política aplicable a un modelo y una fecha de compra, lea la cláusula en su página de origen y sepa cuándo pedir revisión.
 
@@ -12,7 +12,11 @@
 
 [Diseño aprobado](../specs/2026-12-20-orbit-garantia-design.md) · [Transición de la suite Orbit](../../transicion-orbit.md) · [Anexo de ejecución](2026-12-20-orbit-garantia-anexo.md)
 
-**Estado al 20 de diciembre de 2026.** Plan local aprobado en alcance. La aplicación, el lote de evaluación y los resultados corresponden a una ejecución futura. Las cifras de calidad son objetivos. La referencia de producto es el proyecto 05 «Garantía con fuente» del informe del portafolio.
+**Estado al 20 de diciembre de 2026.** Piloto local implementado en `codex/piloto-orbit-garantia`. Las cifras de las tareas indican objetivos y las horas son estimaciones. El [acta de aceptación](../../aceptacion.md) recoge la primera corrida, las correcciones y la reproducción desde un clon limpio. La referencia de producto es el proyecto 05 «Garantía con fuente» del informe del portafolio.
+
+## Registro de ejecución
+
+Se completaron las nueve tareas sin publicar ni modificar los demás proyectos. El anexo conserva el código de referencia inicial. La implementación añade controles para texto oculto y trazos en el PDF, preguntas sin respaldo y cambios de instalación mientras la pestaña está abierta. El formulario envía el identificador de arranque en un encabezado separado del cuerpo. Se comprobó el recorrido en Chromium y el bloqueo local con fallos deliberados. La prueba con personal de posventa y manuales autorizados queda para una fase posterior.
 
 ## Qué debe poder demostrar el vendedor
 
@@ -52,7 +56,7 @@ La consulta devuelve evidencia. No se genera texto libre, no se decide si aplica
 
 Los comandos de procedencia del anexo se ejecutan una sola vez en el espacio original. Tras el primer commit que contiene cada copia, una instalación limpia no requiere los repositorios vecinos. Conservar las licencias de las dependencias y revisar derechos antes de cualquier publicación.
 
-## Mapa del repositorio futuro
+## Mapa del repositorio
 
 | Ruta | Responsabilidad |
 | --- | --- |
@@ -84,14 +88,14 @@ Trabajar desde la raíz de `orbit-garantia`. Cada tarea enlaza con su prueba y s
 
 **Prueba** `tests/profile.test.mjs` · [Código y prueba de la tarea 1](2026-12-20-orbit-garantia-anexo.md#tarea-1)
 
-- [ ] Confirmar `node -v` (22.14+), `git status --short` vacío y crear `git switch -c codex/piloto-orbit-garantia`. Crear las carpetas con `mkdir -p src public scripts tests data eval docs .github/workflows`.
-- [ ] Guardar la prueba en `tests/profile.test.mjs`.
-- [ ] Ejecutar `node --test tests/profile.test.mjs`. Debe fallar porque falta profile.mjs.
-- [ ] Guardar el contrato v1 del anexo. Validar las propiedades exactas y copiar los datos del perfil antes de utilizarlos.
-- [ ] Guardar dependencias y exclusiones. Ejecutar `npm install --package-lock-only && npm ci` y después `npx playwright install chromium`. Esperar salida 0.
-- [ ] Comprobar Norte, Sur, Este y un ID desconocido. La aplicación real recibirá su perfil al arrancar. El usuario no elige empresa en el formulario.
-- [ ] Repetir `node --test tests/profile.test.mjs`. Confirmar salida 0 y comprobar que una selección sin Garantía no concede acceso y un perfil inválido se rechaza.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Confirmar `node -v` (22.14+), `git status --short` vacío y crear `git switch -c codex/piloto-orbit-garantia`. Crear las carpetas con `mkdir -p src public scripts tests data eval docs .github/workflows`.
+- [x] Guardar la prueba en `tests/profile.test.mjs`.
+- [x] Ejecutar `node --test tests/profile.test.mjs`. Debe fallar porque falta profile.mjs.
+- [x] Guardar el contrato v1 del anexo. Validar las propiedades exactas y copiar los datos del perfil antes de utilizarlos.
+- [x] Guardar dependencias y exclusiones. Ejecutar `npm install --package-lock-only && npm ci` y después `npx playwright install chromium`. Esperar salida 0.
+- [x] Comprobar Norte, Sur, Este y un ID desconocido. La aplicación real recibirá su perfil al arrancar. El usuario no elige empresa en el formulario.
+- [x] Repetir `node --test tests/profile.test.mjs`. Confirmar salida 0 y comprobar que una selección sin Garantía no concede acceso y un perfil inválido se rechaza.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/profile.test.mjs package.json package-lock.json .gitignore src/profile.mjs
@@ -104,13 +108,13 @@ git diff --cached --check && git commit -m "feat: limita Garantía al perfil de 
 
 **Prueba** `tests/policy.test.mjs` · [Código y prueba de la tarea 2](2026-12-20-orbit-garantia-anexo.md#tarea-2)
 
-- [ ] Guardar la prueba en `tests/policy.test.mjs`.
-- [ ] Ejecutar `node --test tests/policy.test.mjs`. Debe fallar porque falta policy.mjs.
-- [ ] Implementar la fecha ISO sin depender de la zona horaria. Rechazar fechas inexistentes y conservar ambos días frontera.
-- [ ] Rechazar claves extra y valores de método desconocidos. Conservar guion y ceros del modelo. Distinguir campos ausentes de una versión inexistente.
-- [ ] Filtrar por empresa antes de comparar el modelo. Si quedan dos manuales, detener la consulta antes de leer sus bytes.
-- [ ] Repetir `node --test tests/policy.test.mjs`. Confirmar salida 0 y comprobar que un solo documento elegible por empresa, modelo y fecha civil, con rechazo de solapamientos.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/policy.test.mjs`.
+- [x] Ejecutar `node --test tests/policy.test.mjs`. Debe fallar porque falta policy.mjs.
+- [x] Implementar la fecha ISO sin depender de la zona horaria. Rechazar fechas inexistentes y conservar ambos días frontera.
+- [x] Rechazar claves extra y valores de método desconocidos. Conservar guion y ceros del modelo. Distinguir campos ausentes de una versión inexistente.
+- [x] Filtrar por empresa antes de comparar el modelo. Si quedan dos manuales, detener la consulta antes de leer sus bytes.
+- [x] Repetir `node --test tests/policy.test.mjs`. Confirmar salida 0 y comprobar que un solo documento elegible por empresa, modelo y fecha civil, con rechazo de solapamientos.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/policy.test.mjs src/policy.mjs
@@ -123,14 +127,14 @@ git diff --cached --check && git commit -m "feat: selecciona una sola versión p
 
 **Prueba** `tests/data.test.mjs` · [Código y prueba de la tarea 3](2026-12-20-orbit-garantia-anexo.md#tarea-3)
 
-- [ ] Guardar la prueba en `tests/data.test.mjs`.
-- [ ] Ejecutar `node --test tests/data.test.mjs`. Debe fallar porque faltan data/index.json y la reserva.
-- [ ] Definir los cinco pares empresa/modelo y las vigencias a ambos lados de enero. El último par tiene un solapamiento intencional en febrero.
-- [ ] Ejecutar `npm run samples` una vez. Revisar a mano la portada y las tres cláusulas de cada PDF. Cambiar el orden de páginas entre ediciones obliga a comprobar la fuente.
-- [ ] Generar `node scripts/reserve.mjs` en un paso separado. Inspeccionar las 30 etiquetas y las razones de las diez negativas contra cada página física. Si algo no concuerda, corregirlo antes del sellado.
-- [ ] Ejecutar el sellado del anexo. Guardar las huellas en Git. Desde esa revisión usar exclusivamente ejemplos de desarrollo para calibrar. No regenerar PDF en CI.
-- [ ] Repetir `node --test tests/data.test.mjs`. Confirmar salida 0 y comprobar que 10 documentos y 40 IDs distintos, con integridad comprobada.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/data.test.mjs`.
+- [x] Ejecutar `node --test tests/data.test.mjs`. Debe fallar porque faltan data/index.json y la reserva.
+- [x] Definir los cinco pares empresa/modelo y las vigencias a ambos lados de enero. El último par tiene un solapamiento intencional en febrero.
+- [x] Ejecutar `npm run samples` una vez. Revisar a mano la portada y las tres cláusulas de cada PDF. Cambiar el orden de páginas entre ediciones obliga a comprobar la fuente.
+- [x] Generar `node scripts/reserve.mjs` en un paso separado. Inspeccionar las 30 etiquetas y las razones de las diez negativas contra cada página física. Si algo no concuerda, corregirlo antes del sellado.
+- [x] Ejecutar el sellado del anexo. Guardar las huellas en Git. Desde esa revisión usar exclusivamente ejemplos de desarrollo para calibrar. No regenerar PDF en CI.
+- [x] Repetir `node --test tests/data.test.mjs`. Confirmar salida 0 y comprobar que 10 documentos y 40 IDs distintos, con integridad comprobada.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/data.test.mjs scripts/samples.mjs scripts/reserve.mjs data eval
@@ -143,13 +147,13 @@ git diff --cached --check && git commit -m "test: congela manuales sintéticos y
 
 **Prueba** `tests/documents.test.mjs` · [Código y prueba de la tarea 4](2026-12-20-orbit-garantia-anexo.md#tarea-4)
 
-- [ ] Guardar la prueba en `tests/documents.test.mjs`.
-- [ ] Ejecutar `node --test tests/documents.test.mjs`. Debe fallar porque falta documents.mjs.
-- [ ] Traer el validador de Orbit API y verificar la huella. Adaptar la lectura de Pliego al Día a Node. No usar el nombre de archivo recibido del navegador.
-- [ ] Validar registro y comprobar el hash antes de leer el PDF. Detectar cabeceras incompatibles, páginas vacías, tachaduras y formatos sin cláusula única.
-- [ ] Probar los diez manuales, dos páginas manipuladas y los límites de tamaño. Si PDF.js divide una línea, reconstruirla por coordenadas. La cita solo permite normalizar espacios.
-- [ ] Repetir `node --test tests/documents.test.mjs`. Confirmar salida 0 y comprobar que se conservan página física, título, cita y bytes del manual validado, y se rechazan alteraciones.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/documents.test.mjs`.
+- [x] Ejecutar `node --test tests/documents.test.mjs`. Debe fallar porque falta documents.mjs.
+- [x] Traer el validador de Orbit API y verificar la huella. Adaptar la lectura de Pliego al Día a Node. No usar el nombre de archivo recibido del navegador.
+- [x] Validar registro y comprobar el hash antes de leer el PDF. Detectar cabeceras incompatibles, páginas vacías, tachaduras y formatos sin cláusula única.
+- [x] Probar los diez manuales, dos páginas manipuladas y los límites de tamaño. Si PDF.js divide una línea, reconstruirla por coordenadas. La cita solo permite normalizar espacios.
+- [x] Repetir `node --test tests/documents.test.mjs`. Confirmar salida 0 y comprobar que se conservan página física, título, cita y bytes del manual validado, y se rechazan alteraciones.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/documents.test.mjs src/pdf-envelope.mjs src/documents.mjs
@@ -162,14 +166,14 @@ git diff --cached --check && git commit -m "feat: vincula cada cláusula con la 
 
 **Prueba** `tests/retrieve.test.mjs` · [Código y prueba de la tarea 5](2026-12-20-orbit-garantia-anexo.md#tarea-5)
 
-- [ ] Guardar la prueba en `tests/retrieve.test.mjs`.
-- [ ] Ejecutar `node --test tests/retrieve.test.mjs`. Debe fallar porque falta retrieve.mjs.
-- [ ] Copiar solamente el adaptador de vectores y la preparación de Repuesto Correcto. Verificar las dos huellas del anexo. Mantener las versiones de modelo y dependencia.
-- [ ] Implementar el clasificador conservador de temas aceptados y la comparación entre páginas. Los títulos y los párrafos proceden del PDF. Evitar códigos de pregunta o asociaciones directas de tema con número de página.
-- [ ] Ejecutar `npm run test:offline` sin pesos en una copia limpia. Debe fallar sin intentar descargar. Ejecutar `npm run model && npm run test:offline` y confirmar 384 dimensiones sin red en el segundo comando.
-- [ ] Fijar pesos y umbral usando solo desarrollo. Registrar en `docs/calibracion.md` las puntuaciones y las razones de los cambios. Si falla el control de calidad en la reserva, conservar la corrida.
-- [ ] Repetir `node --test tests/retrieve.test.mjs`. Confirmar salida 0 y comprobar que una paráfrasis puede recuperar una página, un empate provoca revisión y E5 se mantiene fuera del modo literal.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/retrieve.test.mjs`.
+- [x] Ejecutar `node --test tests/retrieve.test.mjs`. Debe fallar porque falta retrieve.mjs.
+- [x] Copiar solamente el adaptador de vectores y la preparación de Repuesto Correcto. Verificar las dos huellas del anexo. Mantener las versiones de modelo y dependencia.
+- [x] Implementar el clasificador conservador de temas aceptados y la comparación entre páginas. Los títulos y los párrafos proceden del PDF. Evitar códigos de pregunta o asociaciones directas de tema con número de página.
+- [x] Ejecutar `npm run test:offline` sin pesos en una copia limpia. Debe fallar sin intentar descargar. Ejecutar `npm run model && npm run test:offline` y confirmar 384 dimensiones sin red en el segundo comando.
+- [x] Fijar pesos y umbral usando solo desarrollo. Registrar en `docs/calibracion.md` las puntuaciones y las razones de los cambios. Si falla el control de calidad en la reserva, conservar la corrida.
+- [x] Repetir `node --test tests/retrieve.test.mjs`. Confirmar salida 0 y comprobar que una paráfrasis puede recuperar una página, un empate provoca revisión y E5 se mantiene fuera del modo literal.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/retrieve.test.mjs src/model.mjs scripts/model.mjs src/retrieve.mjs tests/offline.mjs docs/calibracion.md
@@ -182,13 +186,13 @@ git diff --cached --check && git commit -m "feat: recupera evidencia literal con
 
 **Prueba** `tests/server.test.mjs` · [Código y prueba de la tarea 6](2026-12-20-orbit-garantia-anexo.md#tarea-6)
 
-- [ ] Guardar la prueba en `tests/server.test.mjs`.
-- [ ] Ejecutar `node --test tests/server.test.mjs`. Debe fallar porque falta server.mjs.
-- [ ] Adaptar el servidor de Pliego al Día. Autorizar por perfil antes de leer el registro, los PDF o E5. Mantener el proceso ligado al bucle local.
-- [ ] Devolver los bytes del manual autorizado en la propia respuesta de éxito para el visor. No publicar una ruta general de archivos. Responder 400 ante entradas inválidas, 403 ante origen incorrecto, 404 ante módulo ausente y 503 ante servicio no disponible.
-- [ ] Comprobar dos compras de la misma fecha y modelo en empresas distintas. Simular un archivo inválido y un modelo ausente. Un error de infraestructura no puede sumar una abstención.
-- [ ] Repetir `node --test tests/server.test.mjs`. Confirmar salida 0 y comprobar que rechaza parámetros externos y accesos directos. No hay archivo ni cita en una revisión.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/server.test.mjs`.
+- [x] Ejecutar `node --test tests/server.test.mjs`. Debe fallar porque falta server.mjs.
+- [x] Adaptar el servidor de Pliego al Día. Autorizar por perfil antes de leer el registro, los PDF o E5. Mantener el proceso ligado al bucle local.
+- [x] Devolver los bytes del manual autorizado en la propia respuesta de éxito para el visor. No publicar una ruta general de archivos. Responder 400 ante entradas inválidas, 403 ante origen incorrecto, 404 ante módulo ausente y 503 ante servicio no disponible.
+- [x] Comprobar dos compras de la misma fecha y modelo en empresas distintas. Simular un archivo inválido y un modelo ausente. Un error de infraestructura no puede sumar una abstención.
+- [x] Repetir `node --test tests/server.test.mjs`. Confirmar salida 0 y comprobar que rechaza parámetros externos y accesos directos. No hay archivo ni cita en una revisión.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/server.test.mjs src/answer.mjs server.mjs
@@ -201,13 +205,13 @@ git diff --cached --check && git commit -m "feat: expone únicamente la fuente s
 
 **Prueba** `tests/browser.mjs` · [Código y prueba de la tarea 7](2026-12-20-orbit-garantia-anexo.md#tarea-7)
 
-- [ ] Guardar la prueba en `tests/browser.mjs`.
-- [ ] Ejecutar `npm run test:ui`. Debe fallar porque la interfaz aún no contiene el formulario.
-- [ ] Mostrar empresa activa, modelo, fecha de compra, pregunta y modo. Describir la diferencia entre «Aclarar», «Revisión de posventa» y un error de servicio.
-- [ ] Dibujar la página de PDF.js y publicar el fragmento solo después de verificar que el renderizado corresponde a la consulta actual. Cancelar al editar cualquier campo.
-- [ ] Ejecutar el recorrido en 1360 y 390 px. Simular una demora, comprobar que una respuesta cancelada no reaparece y que no se necesita navegar a terceros.
-- [ ] Repetir `npm run test:ui`. Confirmar salida 0 y comprobar que la página 2 aparece para Norte, desaparece al cambiar datos y el conflicto de Sur no deja citas.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/browser.mjs`.
+- [x] Ejecutar `npm run test:ui`. Debe fallar porque la interfaz aún no contiene el formulario.
+- [x] Mostrar empresa activa, modelo, fecha de compra, pregunta y modo. Describir la diferencia entre «Aclarar», «Revisión de posventa» y un error de servicio.
+- [x] Dibujar la página de PDF.js y publicar el fragmento solo después de verificar que el renderizado corresponde a la consulta actual. Cancelar al editar cualquier campo.
+- [x] Ejecutar el recorrido en 1360 y 390 px. Simular una demora, comprobar que una respuesta cancelada no reaparece y que no se necesita navegar a terceros.
+- [x] Repetir `npm run test:ui`. Confirmar salida 0 y comprobar que la página 2 aparece para Norte, desaparece al cambiar datos y el conflicto de Sur no deja citas.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/browser.mjs public/index.html public/style.css public/app.mjs
@@ -220,21 +224,21 @@ git diff --cached --check && git commit -m "feat: presenta la página del manual
 
 **Prueba** `tests/gate.test.mjs` · [Código y prueba de la tarea 8](2026-12-20-orbit-garantia-anexo.md#tarea-8)
 
-- [ ] Guardar la prueba en `tests/gate.test.mjs`.
-- [ ] Ejecutar `node --test tests/gate.test.mjs`. Debe fallar porque falta gate.mjs.
-- [ ] Escribir el evaluador sin importar el motor de búsqueda. Usar la clave independiente y cotejar la empresa, los metadatos y el hash del PDF entregado.
-- [ ] Verificar huellas antes de consultar. Cargar un codificador por empresa y procesar las mismas preguntas en cada modo. Excluir el calentamiento y registrar el tiempo de preparación.
-- [ ] Ejecutar `npm test && npm run test:offline && npm run test:ui` con el modelo preparado y el navegador instalado. Congelar el código del buscador sin consultar resultados reservados.
-- [ ] Confirmar que una cita falsa, una fila de otra empresa y una página adulterada provocan salida 1 incluso con muchos aciertos. ID ausente, modelo ausente y manifiesto incompleto producen 2. No cambiar la clave para superar la prueba.
-- [ ] Repetir `node --test tests/gate.test.mjs`. Confirmar salida 0 y comprobar que el borde 27/30 pasa, una página alterada bloquea y una corrida incompleta no se evalúa.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/gate.test.mjs`.
+- [x] Ejecutar `node --test tests/gate.test.mjs`. Debe fallar porque falta gate.mjs.
+- [x] Escribir el evaluador sin importar el motor de búsqueda. Usar la clave independiente y cotejar la empresa, los metadatos y el hash del PDF entregado.
+- [x] Verificar huellas antes de consultar. Cargar un codificador por empresa y procesar las mismas preguntas en cada modo. Excluir el calentamiento y registrar el tiempo de preparación.
+- [x] Ejecutar `npm test && npm run test:offline && npm run test:ui` con el modelo preparado y el navegador instalado. Congelar el código del buscador sin consultar resultados reservados.
+- [x] Confirmar que una cita falsa, una fila de otra empresa y una página adulterada provocan salida 1 incluso con muchos aciertos. ID ausente, modelo ausente y manifiesto incompleto producen 2. No cambiar la clave para superar la prueba.
+- [x] Repetir `node --test tests/gate.test.mjs`. Confirmar salida 0 y comprobar que el borde 27/30 pasa, una página alterada bloquea y una corrida incompleta no se evalúa.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/gate.test.mjs src/gate.mjs scripts/check.mjs
 git diff --cached --check && git commit -m "test: separa recuperación, fidelidad y aislamiento por cliente"
 ```
 
-- [ ] Después del commit, ejecutar `npm run check` con el modelo real. Esperar 80 respuestas y el informe `runs/resultado.json`. Si la salida es 0 o 1, conservar esa primera corrida con `cp -n runs/resultado.json runs/primera.json`. Si es 2, investigar la causa sin cambiar la clave.
+- [x] Después del commit, ejecutar `npm run check` con el modelo real. Esperar 80 respuestas y el informe `runs/resultado.json`. Si la salida es 0 o 1, conservar esa primera corrida con `cp -n runs/resultado.json runs/primera.json`. Si es 2, investigar la causa sin cambiar la clave.
 
 ### 9. Reproducir la demo y registrar la decisión comercial · 3 h
 
@@ -242,21 +246,21 @@ git diff --cached --check && git commit -m "test: separa recuperación, fidelida
 
 **Prueba** `tests/release.test.mjs` · [Código y prueba de la tarea 9](2026-12-20-orbit-garantia-anexo.md#tarea-9)
 
-- [ ] Guardar la prueba en `tests/release.test.mjs`.
-- [ ] Ejecutar `node --test tests/release.test.mjs`. Debe fallar porque faltan las guías y el flujo de verificación.
-- [ ] Crear las guías y el flujo local del anexo. Anotar la procedencia y los límites. No publicar ni cambiar la configuración de otros repositorios.
-- [ ] Arrancar `npm start` y abrir `http://127.0.0.1:4321`. Ejecutar el recorrido de 90 segundos. Detener con Ctrl+C y repetir con `node server.mjs sur` y `node server.mjs este`. Este debe devolver 404.
-- [ ] Ejecutar `npm test && npm run test:offline && npm run test:ui && npm run check`. Distinguir salida 1 de un error de ejecución con salida 2. Preparar el acta únicamente con una corrida íntegra, aunque quede bloqueada.
-- [ ] Generar el acta con el comando del anexo. Conservar el primer resultado. Adjuntar al acta enlaces relativos a los PDF, límites, configuración, errores y decisión. Una repetición con ajustes se registra aparte.
-- [ ] Repetir `node --test tests/release.test.mjs`. Confirmar salida 0 y comprobar que las dos guías contienen comandos reproducibles y CI incluye el control de evidencia.
-- [ ] Revisar los archivos y crear el commit local.
+- [x] Guardar la prueba en `tests/release.test.mjs`.
+- [x] Ejecutar `node --test tests/release.test.mjs`. Debe fallar porque faltan las guías y el flujo de verificación.
+- [x] Crear las guías y el flujo local del anexo. Anotar la procedencia y los límites. No publicar ni cambiar la configuración de otros repositorios.
+- [x] Arrancar `npm start` y abrir `http://127.0.0.1:4321`. Ejecutar el recorrido de 90 segundos. Detener con Ctrl+C y repetir con `node server.mjs sur` y `node server.mjs este`. Este debe devolver 404.
+- [x] Ejecutar `npm test && npm run test:offline && npm run test:ui && npm run check`. Distinguir salida 1 de un error de ejecución con salida 2. Preparar el acta únicamente con una corrida íntegra, aunque quede bloqueada.
+- [x] Generar el acta con el comando del anexo. Conservar el primer resultado. Adjuntar al acta enlaces relativos a los PDF, límites, configuración, errores y decisión. Una repetición con ajustes se registra aparte.
+- [x] Repetir `node --test tests/release.test.mjs`. Confirmar salida 0 y comprobar que las dos guías contienen comandos reproducibles y CI incluye el control de evidencia.
+- [x] Revisar los archivos y crear el commit local.
 
 ```sh
 git add tests/release.test.mjs README.md README.en.md docs/aceptacion.md docs/origen.md .github/workflows/check.yml
 git diff --cached --check && git commit -m "docs: registra el piloto de Orbit Garantía y sus resultados reproducibles"
 ```
 
-- [ ] Después del commit, repetir la instalación desde una copia limpia siguiendo el anexo. Comparar IDs, estados, páginas y citas de ambas ejecuciones. Una diferencia en las latencias es esperable.
+- [x] Después del commit, repetir la instalación desde una copia limpia siguiendo el anexo. Comparar IDs, estados, páginas y citas de ambas ejecuciones. Una diferencia en las latencias es esperable.
 
 ## Cómo interpretar la evaluación
 
@@ -283,9 +287,9 @@ El control devuelve `0` si cumple, `1` por una regresión o meta incumplida y `2
 3. Registrar segundos desde la pregunta hasta mostrar la página correcta, errores de versión, revisiones injustificadas y abandonos. Calcular la mediana por persona y comparar solo tareas equivalentes. No convertir una respuesta rápida errónea en un ahorro.
 4. Priorizar el método más simple si iguala al híbrido. Verificar el uso en una segunda semana antes de ampliar marcas. Un borrador generativo se evaluaría contra el fragmento exacto con una revisión independiente de cada afirmación.
 
-### Cierre del piloto futuro
+### Cierre del piloto local
 
-- [ ] Confirmar el aislamiento con los tres perfiles y el recorrido de 90 segundos en móvil y escritorio.
-- [ ] Comprobar `git status --short` y `git ls-files .models runs private node_modules` vacíos. Registrar el commit evaluado y las huellas.
-- [ ] Documentar cualquier fallo de la primera corrida, incluso si luego se corrige. Los datos ya consultados sirven para regresión. Para generalización hay que reservar preguntas nuevas.
-- [ ] Mantener el repositorio independiente, sin publicar. Ningún paso de este plan necesita renombrar, mover o desplegar Orbit Pliego u Orbit Repuesto.
+- [x] Confirmar el aislamiento con los tres perfiles y el recorrido de 90 segundos en móvil y escritorio.
+- [x] Comprobar `git status --short` y `git ls-files .models runs private node_modules` vacíos. Registrar el commit evaluado y las huellas.
+- [x] Documentar cualquier fallo de la primera corrida, incluso si luego se corrige. Los datos ya consultados sirven para regresión. Para generalización hay que reservar preguntas nuevas.
+- [x] Mantener el repositorio independiente, sin publicar. Ningún paso de este plan necesita renombrar, mover o desplegar Orbit Pliego u Orbit Repuesto.

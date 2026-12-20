@@ -34,3 +34,11 @@ Los tiempos miden la consulta dentro de Node tras calentar el motor. Incluyen le
 ## Decisión
 
 El piloto supera el control sintético y permite una demostración supervisada. Antes de usarlo en un mostrador hacen falta manuales autorizados, una regla de vigencia confirmada por la empresa y preguntas nuevas etiquetadas por dos personas. Alternar consultas manuales y asistidas de dificultad equivalente, comparar el tiempo hasta la página correcta y registrar errores, revisiones y abandonos. Verificar uso en una segunda semana antes de ampliar marcas o incorporar redacción generativa.
+
+## Reproducción independiente
+
+En `08950a9` se instaló un clon local limpio con `npm ci`, se descargaron los cuatro archivos verificados de E5 y se preparó Chromium. Pasaron las 19 pruebas de Node, la prueba sin conexión y los recorridos de Norte y Sur a 1360 y 390 px en el original y la copia. El control terminó con código 0 en ambos. Al excluir latencias, las 80 filas de la primera medición, el proyecto y el clon coincidieron en ID, método, estado, traza y respuesta guardada. Cada ejecución validó los PDF antes de omitir sus bytes del informe. También coincidieron el manifiesto, la revisión de E5 y los ajustes.
+
+Al reiniciar el servidor, una pestaña antigua debe recargarse. El servidor compara el encabezado `X-Orbit-Instance` con el identificador del arranque insertado en el HTML. Si no coincide, devuelve 409 sin evidencia. Es una protección contra confusión de perfiles en el equipo local. Para una instalación compartida harían falta cuentas y autorización por usuario.
+
+El flujo de GitHub Actions queda preparado en el repositorio local. Esta verificación se hizo en macOS con Node 22.23.4. No se ha publicado ni ejecutado el flujo en GitHub.
