@@ -1,0 +1,36 @@
+# Orbit Garantía · Evaluación sintética
+
+Motor d99d09429dc8e317fcad389e9b80b84ce6bf00b6 · E5 761b726dd34fb83930e26aab4e9ac3899aa1fa78 · v22.23.4 darwin arm64
+Preparación por empresa en ms {"norte":678.049625,"sur":527.905833}
+Ajustes {"lex":0.55,"min":0.45,"gap":0.035}
+
+| Método | Página /30 | Citas correctas /30 | Correctas / emitidas | Revisiones /10 | Falsas revisiones | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| literal | 22 | 16 | 16/16 | 10 | 14 | 8.47 | 13.16 |
+| hibrido | 29 | 29 | 29/29 | 10 | 1 | 14.56 | 33.95 |
+
+Salida 0 · Errores críticos 0
+Costo de API USD 0. Sin estimación del cómputo local.
+Sin aciertos no se calcula costo unitario. Corpus sintético sin validación comercial.
+Comparar tiempos con posventa.
+
+## Qué significa la primera medición
+
+El umbral de 27 citas completas se superó en dos casos. Las 29 citas emitidas por el híbrido coincidieron con la fuente esperada. Una revisión innecesaria redujo la cobertura a 29/30. El control compara documento, versión, página, modelo, fechas, cita y huella del archivo. «Página» mide la primera candidata antes de abstenerse, de ahí que palabras localice 22 páginas y entregue 16 respuestas.
+
+El caso G18 preguntó «¿Debo adjuntar alguna fotografía?». El vocabulario no admite «alguna» y detuvo la búsqueda antes de clasificar páginas. [N24V2, página 4](../data/N24V2.pdf#page=4) sí contiene la respuesta. Se conserva el fallo para estimar el coste de las abstenciones. Las otras diez revisiones de cada método coincidieron con su motivo y carecían de texto y PDF.
+
+La comparación mide dos sistemas completos. El híbrido combina expansión de términos y vectores. Un tercer método con la misma expansión y sin E5 permitiría separar esos efectos. La pregunta de G04 coincide con la demostración prevista en el diseño, con otra fecha. Hay plantillas y preguntas afines, así que este conjunto de regresión no permite estimar la precisión con clientes nuevos.
+
+Los tiempos miden la consulta dentro de Node tras calentar el motor. Incluyen leer y verificar el PDF, excluyen el navegador y la intervención humana. La mediana y el p95 son las posiciones 20 y 38 entre 40 observaciones por método. Los costes por respuesta correcta en API externa son de USD 0 en ambos modos.
+
+## Cómo reproducirlo
+
+- La primera corrida se guardó en `runs/primera.json` en el equipo original. `npm run check` escribe `runs/resultado.json` en cada ejecución íntegra. Estos informes locales excluyen los bytes PDF y se omiten de Git.
+- El [manifiesto](../eval/manifest.sha256) tiene SHA-256 `d44267c8467b7655aaa19975a0a08e6b16a77af28b6834e8be9f06dd5112be15`. Verifica las trece entradas con `shasum -a 256 -c eval/manifest.sha256`. Los generadores de muestras se usaron una vez. Regenerar los archivos puede cambiar sus huellas.
+- La [edición anterior](../data/N12V1.pdf#page=4) repite literalmente la pregunta. En 2026 la selección exige [la página 2 de Norte](../data/N12V2.pdf#page=2) o [la página 2 de Sur](../data/S12V2.pdf#page=2) según la instalación. Se verificó también el 404 de Este.
+- En la repetición de regresión `72b18f7` se exigió que una pestaña anterior recargue la instalación, se derivaron a revisión solicitudes de direcciones o identificadores sin respaldo y se bloqueó cualquier traza de búsqueda en políticas solapadas. Resultado de nuevo 29/30 y 16/30, con diez revisiones justificadas en cada modo y cero errores críticos. Se conservaron preguntas, clave, pesos y umbrales.
+
+## Decisión
+
+El piloto supera el control sintético y permite una demostración supervisada. Antes de usarlo en un mostrador hacen falta manuales autorizados, una regla de vigencia confirmada por la empresa y preguntas nuevas etiquetadas por dos personas. Alternar consultas manuales y asistidas de dificultad equivalente, comparar el tiempo hasta la página correcta y registrar errores, revisiones y abandonos. Verificar uso en una segunda semana antes de ampliar marcas o incorporar redacción generativa.

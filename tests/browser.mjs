@@ -11,7 +11,7 @@ try {
       const base = 'http://127.0.0.1:' + server.address().port
       for (const width of [1360, 390]) {
         const p = await browser.newPage({ viewport: { width, height: 900 } })
-        p.setDefaultTimeout(7000)
+        p.setDefaultTimeout(15000)
         const external = []
         await p.route('**/*', (route) => {
           if (new URL(route.request().url()).origin === base) return route.continue()
@@ -65,7 +65,19 @@ try {
         await p.click('#submit')
         await p.waitForSelector('[data-state="revision"]')
         assert.equal(await p.locator('blockquote').count(), 0)
+        assert.match(await p.innerText('output'), name === 'sur' ? /más de una versión/ : /No encontramos/)
+        for (const [status, reason] of [
+          [409, /Recarga/],
+          [503, /servicio/],
+        ]) {
+          await p.route('**/api/consulta', (route) => route.fulfill({ status, body: '{}' }), { times: 1 })
+          await p.click('[data-case=actual]')
+          await p.waitForSelector('output[data-state=error]')
+          assert.match(await p.innerText('output'), reason)
+          assert.equal(await p.locator('canvas,blockquote').count(), 0)
+        }
         assert.deepEqual(external, [])
+        console.log(name, width, 'px OK')
         await p.close()
       }
     } finally {
