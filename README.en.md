@@ -2,7 +2,7 @@
 
 [![GitHub Actions](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml)
 
-[Español](README.md) · [Mobile view](docs/movil.png) · [Evaluation report in Spanish](docs/aceptacion.md)
+[Español](README.md) · [Mobile view](docs/movil.png) · [Evaluation report in Spanish](docs/aceptacion.md) · [CI failure demo](#reproduce-the-checks)
 
 **Local warranty policy search for HVAC service teams in the Dominican Republic.** A clerk enters a product model, purchase date and question in Spanish. Orbit displays the exact clause alongside its PDF page or requests human review.
 
@@ -47,6 +47,8 @@ Stop the server with Ctrl+C and reload the page after switching profiles. Run `n
 This pilot uses a controlled PDF layout and one company per process. It covers proof of purchase, drop-off locations and photographs. It provides neither production authentication nor automated coverage decisions.
 
 ## Reproduce the checks
+
+In the [controlled regression](https://github.com/Deividc47/orbit-garantia/pull/1), a clause on page 2 was attributed to page 3. Hybrid search still scored **28/30**, above the 27/30 threshold. [GitHub Actions flagged G04](https://github.com/Deividc47/orbit-garantia/actions/runs/50685497892/job/156400549507) and branch protection blocked the merge. The test PR was closed without merging.
 
 ```sh
 npm test

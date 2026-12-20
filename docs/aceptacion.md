@@ -42,3 +42,11 @@ En `08950a9` se instaló un clon local limpio con `npm ci`, se descargaron los c
 Al reiniciar el servidor, una pestaña antigua debe recargarse. El servidor compara el encabezado `X-Orbit-Instance` con el identificador del arranque insertado en el HTML. Si no coincide, devuelve 409 sin evidencia. Es una protección contra confusión de perfiles en el equipo local. Para una instalación compartida harían falta cuentas y autorización por usuario.
 
 El [flujo de GitHub Actions](../.github/workflows/check.yml) repite los controles en Ubuntu. Las latencias de este informe corresponden al equipo local con macOS y Node 22.23.4.
+
+## Comprobación en GitHub Actions
+
+La [ejecución inicial en main](https://github.com/Deividc47/orbit-garantia/actions/runs/50685391374) pasó las 19 pruebas, las 80 respuestas, la inferencia sin red y los cuatro recorridos de Chromium. El híbrido logró 29/30 y palabras obtuvo 16/30. Ambos métodos derivaron los 10 casos dudosos y el evaluador registró cero errores críticos.
+
+En la [solicitud de prueba](https://github.com/Deividc47/orbit-garantia/pull/1/files) se cambió únicamente la página devuelta para una cita híbrida del manual N12V2. La respuesta conservó el fragmento correcto, pero indicó la página 3 en lugar de la 2. La clave, los umbrales, los documentos y el flujo permanecieron intactos.
+
+El [registro del control obligatorio](https://github.com/Deividc47/orbit-garantia/actions/runs/50685497892/job/156400549507) identifica `hibrido/G04` y muestra la salida 1. Hubo 28/30 respuestas correctas y 10/10 revisiones por método. Antes de cerrar la solicitud, GitHub informó `isDraft=false`, `mergeable=MERGEABLE` y `mergeStateStatus=BLOCKED`. El cambio se podía aplicar sin conflictos de Git, pero falló el requisito de fuentes. La solicitud se cerró sin fusionar.

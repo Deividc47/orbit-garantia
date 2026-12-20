@@ -2,7 +2,7 @@
 
 [![GitHub Actions](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml)
 
-[English](README.en.md) · [Vista móvil](docs/movil.png) · [Evaluación](docs/aceptacion.md) · [Arquitectura](#cómo-se-verifica-una-cita)
+[English](README.en.md) · [Vista móvil](docs/movil.png) · [Evaluación](docs/aceptacion.md) · [Arquitectura](#cómo-se-verifica-una-cita) · [Prueba de bloqueo](#pruebas-y-control-de-cambios)
 
 **Buscador local de políticas de garantía para equipos de posventa de climatización en República Dominicana.** El vendedor introduce el modelo, la fecha de compra y su pregunta. Orbit muestra el párrafo exacto junto a la página del manual o pide revisión si falta evidencia.
 
@@ -64,6 +64,8 @@ Cada proceso sirve a una sola empresa en 127.0.0.1. Los perfiles ilustran la [se
 El piloto admite una plantilla controlada de PDF y preguntas breves sobre comprobantes, entrega del equipo y fotografías. Los manuales son ficticios. La herramienta no genera cláusulas ni decide la cobertura.
 
 ## Pruebas y control de cambios
+
+En la [prueba de bloqueo](https://github.com/Deividc47/orbit-garantia/pull/1), una cláusula de la página 2 se atribuyó a la 3. El híbrido conservó **28/30 aciertos**, por encima del mínimo de 27. [GitHub Actions detectó el error en G04](https://github.com/Deividc47/orbit-garantia/actions/runs/50685497892/job/156400549507) y la protección de `main` impidió la fusión. La prueba se cerró sin integrar el cambio.
 
 El [flujo de GitHub Actions](.github/workflows/check.yml) ejecuta las pruebas de Node, evalúa ambos métodos con E5 instalado y comprueba la interfaz en Chromium a 1360 y 390 px. Para reproducirlo después de preparar el modelo, ejecuta lo siguiente.
 
