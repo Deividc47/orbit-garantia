@@ -1,0 +1,6 @@
+node_modules/
+.models/
+runs/
+private/
+.env*
+.DS_Store
