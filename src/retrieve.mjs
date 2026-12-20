@@ -39,14 +39,20 @@ const vocabulary = new Set(
     'enviar envio remitir mostrar muestro traer traigo guardar guardo sirve demuestra demostrar acreditar tomar tomo fotografiar hago'
   ).split(' '),
 )
-function supportedQuestion(q) {
+function supportedQuestion(q, topic) {
   const s = plain(q)
+  // The manuals list what to bring, the destination and the requested photograph.
+  // They cannot supply personal data, directions for sending files or how-to instructions.
+  if (/\b(numero|serie|mi garantia|que garantia|cual es la garantia)\b/.test(s)) return false
+  if (/\b(a?donde|lugar|destino)\b/.test(s) && topic !== topics[1][1]) return false
+  if (topic === topics[0][1] && /\b(como|hago|envio|enviar)\b/.test(s)) return false
+  if (topic === topics[1][1] && /\b(recibo|factura|foto|etiqueta|imagen)\b/.test(s)) return false
   return !/[^a-z\s¿?.,¡!]/.test(s) && (s.match(/[a-z]+/g) ?? []).every((w) => vocabulary.has(w))
 }
 export async function retrieve(pages, q, method, embed) {
   const topic = subject(q),
     hybrid = method === 'hibrido'
-  if (!topic || !supportedQuestion(q)) return review('sin_respaldo')
+  if (!topic || !supportedQuestion(q, topic)) return review('sin_respaldo')
   const wanted = tokens(hybrid ? q + ' ' + topic : q)
   const v = hybrid ? await embed('query: ' + q) : null
   const ranks = []

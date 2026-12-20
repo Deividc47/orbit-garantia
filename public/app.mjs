@@ -30,9 +30,15 @@ form.onsubmit = async (e) => {
     const res = await fetch('/api/consulta', {
       method: 'POST',
       signal,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'X-Orbit-Instance': document.body.dataset.instance, 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
     })
+    if (signal.aborted) return
+    if (res.status === 409) {
+      out.textContent = 'La instalación cambió. Recarga esta página y verifica la empresa antes de consultar.'
+      out.dataset.state = 'error'
+      return
+    }
     if (!res.ok) throw Error('Servicio no disponible')
     const r = await res.json()
     if (signal.aborted) return

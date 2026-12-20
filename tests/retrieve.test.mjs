@@ -63,3 +63,22 @@ test('una cabecera no justifica una cláusula de otro tema', async () => {
   )
   assert.equal(r.state, 'revision')
 })
+
+test('pedir un identificador o una dirección requiere un dato distinto del requisito documental', async () => {
+  const pages = [a, b, { page: 4, title: 'Registro fotográfico', quote: 'Adjunte una foto de la etiqueta.' }]
+  for (const method of ['literal', 'hibrido']) {
+    for (const q of [
+      '¿Dónde envío la foto?',
+      '¿Dónde está la etiqueta?',
+      '¿Cuál es el número de mi factura?',
+      '¿Cómo hago una factura?',
+      '¿Dónde guardo mi recibo?',
+      '¿Cuál es mi número de serie?',
+      '¿A qué lugar envío la foto?',
+      '¿Qué garantía tengo con la factura?',
+    ]) {
+      const r = await retrieve(pages, q, method, async () => [1, 0])
+      assert.equal(r.state, 'revision', q)
+    }
+  }
+})

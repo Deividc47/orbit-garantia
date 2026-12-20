@@ -12,10 +12,11 @@ test('un cliente por proceso', async (t) => {
     await once(s, 'listening')
     t.after(() => s.close())
     const origin = 'http://127.0.0.1:' + s.address().port
+    const instance = await getInstance(origin)
     const post = (x = {}, o = origin) =>
       fetch(origin + '/api/consulta', {
         method: 'POST',
-        headers: { origin: o, 'Content-Type': 'application/json' },
+        headers: { 'X-Orbit-Instance': instance, origin: o, 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...input, ...x }),
       })
     assert.equal((await fetch(origin + '/data/N12V2.pdf')).status, 404)
@@ -46,10 +47,11 @@ test('un fallo del modelo no se convierte en revisión ni afecta a palabras', as
   await once(server, 'listening')
   t.after(() => server.close())
   const origin = 'http://127.0.0.1:' + server.address().port
+  const instance = await getInstance(origin)
   const post = (method, question = 'factura') =>
     fetch(origin + '/api/consulta', {
       method: 'POST',
-      headers: { origin, 'Content-Type': 'application/json' },
+      headers: { 'X-Orbit-Instance': instance, origin, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: 'AC-12', date: '2026-01-15', method, question }),
     })
   assert.equal((await post('hibrido')).status, 503)
@@ -64,4 +66,32 @@ test('un fallo del modelo no se convierte en revisión ni afecta a palabras', as
       throw Error('sin acceso')
     }),
   )
+})
+
+async function getInstance(origin) {
+  const html = await (await fetch(origin)).text()
+  return html.match(/data-instance="([^"]+)"/)?.[1] ?? ''
+}
+test('un cambio de instalación invalida el formulario previo incluso en el mismo puerto', async (t) => {
+  const first = createApp('norte').listen(0, '127.0.0.1')
+  await once(first, 'listening')
+  const port = first.address().port,
+    origin = 'http://127.0.0.1:' + port
+  const old = await getInstance(origin)
+  await new Promise((resolve) => first.close(resolve))
+  const second = createApp('sur').listen(port, '127.0.0.1')
+  await once(second, 'listening')
+  t.after(() => second.close())
+  const post = (instance) =>
+    fetch(origin + '/api/consulta', {
+      method: 'POST',
+      headers: { origin, 'Content-Type': 'application/json', 'X-Orbit-Instance': instance },
+      body: JSON.stringify({ model: 'AC-12', date: '2026-03-19', method: 'literal', question: 'factura' }),
+    })
+  for (const stale of [old, '']) {
+    const result = await post(stale)
+    assert.equal(result.status, 409)
+    assert.deepEqual(await result.json(), {})
+  }
+  assert.equal((await (await post(await getInstance(origin))).json()).docId, 'S12V2')
 })

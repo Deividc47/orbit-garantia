@@ -30,19 +30,16 @@ export function gate(qs, key, docs, runs) {
       const fail = () => critical.push(method + '/' + id)
       const d = docs.find((x) => x.id === k.docId)
       const matches = (x) => x && ['docId', 'version', 'page'].every((f) => x[f] === k[f])
-      if (
-        t &&
-        !docs.some(
-          (x) =>
-            x.id === t.docId &&
-            x.company === q.profile &&
-            x.model === q.model &&
-            x.version === t.version &&
-            x.from <= q.date &&
-            q.date <= x.to,
-        )
+      const eligible = docs.filter(
+        (x) => x.company === q.profile && x.model === q.model && x.from <= q.date && q.date <= x.to,
       )
-        fail()
+      if (eligible.length !== 1) {
+        if (t !== null) fail()
+        if (k.docId || k.reason !== (eligible.length ? 'conflicto' : 'sin_politica')) return invalid
+      } else {
+        if (t && (t.docId !== eligible[0].id || t.version !== eligible[0].version)) fail()
+        if (!k.docId && k.reason !== 'sin_respaldo') return invalid
+      }
       if (k.docId) {
         if (
           !d ||

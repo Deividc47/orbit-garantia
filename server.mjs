@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
@@ -15,6 +16,7 @@ for (const file of ['pdf.min.mjs', 'pdf.worker.min.mjs'])
   files.set('/' + file, 'node_modules/pdfjs-dist/legacy/build/' + file)
 export function createApp(name, makeEncoder = encoder) {
   const p = profile(name)
+  const instance = randomUUID()
   const docs = p.enabled ? indexFor(p.company) : []
   const vector = p.enabled ? makeEncoder() : null
   return createServer(async (req, res) => {
@@ -32,7 +34,8 @@ export function createApp(name, makeEncoder = encoder) {
     if (req.method === 'GET' && files.has(req.url)) {
       try {
         let bytes = await readFile(files.get(req.url))
-        if (req.url === '/') bytes = bytes.toString().replace('PERFIL_ACTIVO', p.company)
+        if (req.url === '/')
+          bytes = bytes.toString().replace('PERFIL_ACTIVO', p.company).replace('INSTANCIA_ACTIVA', instance)
         const type = req.url === '/' ? 'text/html' : req.url.endsWith('.css') ? 'text/css' : 'text/javascript'
         return res.writeHead(200, { 'Content-Type': type + '; charset=utf-8' }).end(bytes)
       } catch {
@@ -42,6 +45,7 @@ export function createApp(name, makeEncoder = encoder) {
     if (req.method !== 'POST' || req.url !== '/api/consulta') return send(404)
     if (req.headers.origin !== 'http://' + host) return send(403)
     if (req.headers['content-type'] !== 'application/json') return send(415)
+    if (req.headers['x-orbit-instance'] !== instance) return send(409)
     let input
     try {
       const chunks = []

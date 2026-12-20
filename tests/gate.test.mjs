@@ -63,6 +63,16 @@ test('una sola cita cruzada bloquea', () => {
   assert.equal(check((s) => (s[28].trace = { ...expected, docId: 'S12V2' })).code, 1)
   assert.equal(check((s) => s.pop()).code, 2)
   assert.equal(check((s) => (s[0].id = 'C1')).code, 2)
+  const conflict = [
+    { ...doc, model: 'AC-18', id: 'N18V1', version: 'v1' },
+    { ...doc, model: 'AC-18', id: 'N18V2' },
+  ]
+  qs[39].model = 'AC-18'
+  key.C39 = { reason: 'conflicto' }
+  for (const i of [39, 79]) runs[i].result.reason = 'conflicto'
+  assert.equal(gate(qs, key, [doc, ...conflict], runs).code, 0)
+  runs[39].trace = { docId: 'N18V1', version: 'v1', page: 4 }
+  assert.equal(gate(qs, key, [doc, ...conflict], runs).code, 1)
 })
 
 import { mkdtempSync, cpSync, symlinkSync, writeFileSync, rmSync } from 'node:fs'
