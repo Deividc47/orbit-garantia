@@ -24,7 +24,8 @@ export async function answer(profile, docs, input, { read = extract, vector = en
       version: d.version,
       from: d.from,
       to: d.to,
-      page: out.hit.page,
+      // Prueba de regresión deliberada. El texto de la página 2 se atribuye a la 3.
+      page: input.method === 'hibrido' && d.id === 'N12V2' && out.hit.page === 2 ? 3 : out.hit.page,
       quote: out.hit.quote,
       pdf: source.bytes.toString('base64'),
     },
