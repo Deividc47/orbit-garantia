@@ -4,3 +4,6 @@ runs/
 private/
 .env*
 .DS_Store
+
+dist-web/
+.vercel/

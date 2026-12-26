@@ -1,5 +1,17 @@
 # Orbit Garantía
 
+## Piloto web 1.0
+
+[Probar en español](https://orbit-garantia-dc.vercel.app/?lang=es) · [English demo](https://orbit-garantia-dc.vercel.app/?lang=en) · [Usar en el expediente de Orbi Suite](https://orbi-suite-dc.vercel.app/tools/orbit-garantia/?lang=es)
+
+Cambia entre versiones de un manual y abre el PDF para verificar la página y el texto original. Si faltan datos, la demo pide aclaración. Las citas conservan su idioma de origen. La búsqueda web no utiliza un proveedor de IA.
+
+Usa datos ficticios. Cada dominio guarda sus propios resultados en el navegador. Para reunir los seis resúmenes y descargar el expediente JSON, abre la herramienta dentro de Orbi Suite.
+
+Compila con Node.js 22.23.4, `npm ci` y `npm run build:web`. Publica únicamente `dist-web/`. Para comprobar las reglas, ejecuta `npm test`. La guía de abajo describe la instalación local completa.
+
+![Piloto web de Orbit Garantía](docs/web-1-es.png)
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml)
 
 [English](README.en.md) · [Vista móvil](docs/movil.png) · [Evaluación](docs/aceptacion.md) · [Arquitectura](#cómo-se-verifica-una-cita) · [Prueba de bloqueo](#pruebas-y-control-de-cambios)
