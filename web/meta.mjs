@@ -1,0 +1,1 @@
+export const app=["orbit-garantia", "Orbit Garantía", "Consulta la garantía vigente.", "Check the applicable warranty.", "Comprueba la respuesta en la edición del manual que corresponde a la fecha de compra.", "Check the answer against the manual in effect on the purchase date.", "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6", "#315fc8"]

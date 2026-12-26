@@ -1,6 +1,6 @@
 {
   "name": "orbit-garantia",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,6 +14,7 @@
     "playwright": "1.58.2"
   },
   "scripts": {
+    "build:web": "node web/build.mjs",
     "start": "node server.mjs norte",
     "samples": "node scripts/samples.mjs",
     "model": "node scripts/model.mjs",

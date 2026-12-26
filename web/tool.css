@@ -1,0 +1,8 @@
+.policy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.policy-fields label:last-child{grid-column:1/-1}
+.policy-fields input[type=date]{min-height:50px}
+#tool blockquote{margin:0;padding:18px 20px;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;background:#f1f5ff;font-size:clamp(20px,2vw,25px);font-weight:620;line-height:1.4;letter-spacing:-.025em}
+@media(min-width:1050px),(min-width:560px) and (max-width:800px){
+  .policy-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(178px,1.45fr)}
+  .policy-fields label:last-child{grid-column:auto}
+}

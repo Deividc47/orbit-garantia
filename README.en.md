@@ -1,5 +1,17 @@
 # Orbit Garantía
 
+## Web pilot 1.0
+
+[Try in English](https://orbit-garantia-dc.vercel.app/?lang=en) · [Demo en español](https://orbit-garantia-dc.vercel.app/?lang=es) · [Open in the Orbi Suite service case](https://orbi-suite-dc.vercel.app/tools/orbit-garantia/?lang=en)
+
+Switch between manual versions and open the PDF to check the page and source wording. Missing information prompts a clarification. Quotes retain their original language. Web search runs without an AI provider.
+
+Use fictional data. Each domain keeps its own results in the browser. To combine all six summaries and download the case as JSON, open the tool inside Orbi Suite.
+
+Build with Node.js 22.23.4, `npm ci` and `npm run build:web`. Deploy only `dist-web/`. Run `npm test` to verify the rules. The guide below covers the full local installation.
+
+<img src="docs/web-1-en.png" alt="Orbit Garantía web pilot" width="340">
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-garantia/actions/workflows/check.yml)
 
 [Español](README.md) · [Mobile view](docs/movil.png) · [Evaluation report in Spanish](docs/aceptacion.md) · [CI failure demo](#reproduce-the-checks)
